@@ -18,7 +18,7 @@
     <a class="brand" href="paper.html"><span data-i="film"></span>HandCtrl Video</a>
     <nav class="nav" aria-label="Sections">
       <a href="#highlights">Highlights</a><a href="#method">How it works</a><a href="#conditioning">Conditioning</a>
-      <a href="#data">Data</a><a href="#results">Results</a><a href="#robots">Robot hands</a><a href="#evaluation">Evaluation</a><a href="#faq">Questions</a><a href="explore.html">Data &amp; model</a><a href="eval.html">Eval</a><a href="demo.html">Demos</a><a href="#citation">Citation</a>
+      <a href="#data">Data</a><a href="#results">Results</a><a href="#robots">Robot hands</a><a href="#scale">Scaling up</a><a href="#evaluation">Evaluation</a><a href="#faq">Questions</a><a href="explore.html">Data &amp; model</a><a href="eval.html">Eval</a><a href="demo.html">Demos</a><a href="#citation">Citation</a>
     </nav>
     <a class="btn ghost" href="index.html">Dashboard</a>
   </div>
@@ -120,7 +120,7 @@
     <div class="wrap">
       <div class="sec-head"><span class="ico" data-i="play"></span><div><h2>Results</h2><div class="sub">Real clip vs. model, same first frame and prompt</div></div></div>
       <div class="prose muted"><p>Each row: the real clip (left) and the base model with no hand control (right), from the same first frame and
-        prompt. A third column with our model will appear here as training checkpoints are evaluated.</p></div>
+        prompt. Side-by-side videos with our trained models are on the <a href="demo.html">demo page</a>.</p></div>
       <div class="grid g3" id="videos"></div>
       <h3 style="margin-top:28px">Scores on held-out clips</h3>
       <div class="table-wrap"><table id="results-table"></table></div>
@@ -141,6 +141,25 @@
         <figcaption class="cap">Prompt: the yellow funnel is picked up with the right hand and put back down. Object and embodiment unseen in training.
           <a href="demo.html#robot">More robot and held-out-object clips</a>. HRDexDB (CC BY-NC 4.0), frames resized with overlays.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="scale">
+    <div class="wrap">
+      <div class="sec-head"><span class="ico" data-i="flag"></span><div><h2>Scaling up: Wan2.2 I2V-A14B</h2><div class="sub">Is the hand input still needed with a 14B video model?</div></div></div>
+      <div class="prose muted"><p>We moved the adapter from Wan2.1 1.3B to Wan2.2 I2V-A14B (two 14B experts). Without any fine-tuning, the plain A14B's
+        video quality already matches our fine-tuned 1.3B models (FVD 582 vs 903 for the 1.3B base), but it does not follow the hands (HOT3D hand error 99.7 px, the same as the 1.3B base). To separate the effect of
+        the hand input from fine-tuning on our data, we trained the same A14B for the same 5,000 steps on the same data twice: once with the hand adapter, once
+        with LoRA and no hand input.</p></div>
+      <div class="table-wrap"><table>
+        <tr><th>Hand-region PSNR (dB), seed 0</th><th>Plain A14B</th><th>A14B + LoRA, no hands</th><th>A14B + hand adapter</th><th>Adapter − LoRA (paired)</th></tr>
+        <tr><td>SharpaDex robot, held-out episodes (130)</td><td>7.8</td><td>11.2</td><td class="best"><span>13.1</span></td><td>+1.95 [1.81, 2.09] · 126/130</td></tr>
+        <tr><td>HRDexDB human hands (35)</td><td>11.7</td><td>13.8</td><td class="best"><span>17.4</span></td><td>+3.63 [3.12, 4.13] · 34/35</td></tr>
+        <tr><td>HRDexDB Inspire robot hand, never seen (48)</td><td>9.9</td><td>10.1</td><td class="best"><span>13.3</span></td><td>+3.22 [2.64, 3.79] · 46/48</td></tr>
+      </table></div>
+      <div class="cap">Same model, data and steps; only the hand path differs. LoRA (rank 32, 153 M trainable parameters) is not capacity-matched with the
+        adapter (1,542 M). On the robot hand no model ever saw, fine-tuning without hands gives nothing in the hand region; the hand input gives all of the gain.
+        Details: <a href="sharpadex.html">SharpaDex eval</a>. HOT3D hand-error evaluation of the A14B adapter is pending.</div>
     </div>
   </section>
 
@@ -209,7 +228,7 @@
   });
 
   const M = [["epe_capped", "Hand error (px) ↓", 1], ["pck25", "PCK@25 ↑", 3], ["contact_f1_active", "Contact F1 ↑", 3], ["task_bacc", "Task accuracy ↑", 3]];
-  const LABEL = { gt: "Real video (upper bound)", base: "Base model, no hand control" };
+  const LABEL = { gt: "Real video (upper bound)", base: "Base model (Wan2.1 1.3B), no hand control", base_a14b: "Plain Wan2.2 A14B, no hand control" };
   const PRETTY = (t) => { const m = /^(.*?)_+adapter_step_0*(\d+)$/.exec(t || ""); return m ? `${m[1]} · ${Number(m[2]) / 1000}k steps` : t; };
   fetch("status.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((s) => {
     const rows = s.evals.map((e) => `<tr class="${e.tag in LABEL ? "ref" : ""}"><td>${esc(LABEL[e.tag] || "Ours · " + PRETTY(e.tag))}</td>${M.map(([k, , d]) => `<td>${e[k] != null ? Number(e[k]).toFixed(d) : "–"}</td>`).join("")}</tr>`);

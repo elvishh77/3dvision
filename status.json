@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T00:30:58+00:00",
+ "generated": "2026-12-01T00:56:54+00:00",
  "runs": [
   {
    "run": "v1_K8_h100",
@@ -24,7 +24,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 40.41,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 10000 steps",
    "errors": [],
@@ -2780,7 +2780,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 40.41,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 10000 steps",
    "errors": [],
@@ -5536,7 +5536,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 42.02,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 5000 steps",
    "errors": [],
@@ -6952,7 +6952,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 42.02,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 5000 steps",
    "errors": [],
@@ -8368,7 +8368,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 40.41,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 15000 steps",
    "errors": [],
@@ -9760,7 +9760,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 40.41,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 25000 steps",
    "errors": [],
@@ -12502,7 +12502,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 40.42,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 5000 steps",
    "errors": [],
@@ -13918,7 +13918,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 57.19,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 5000 steps",
    "errors": [],
@@ -15334,7 +15334,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 57.19,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 5000 steps",
    "errors": [],
@@ -16750,7 +16750,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 67.09,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 5000 steps",
    "errors": [],
@@ -18185,7 +18185,7 @@
    "eta_assumes_ada": false,
    "peak_mem_gib": 44.04,
    "last_log": "2026-11-28T12:59:44+00:00",
-   "last_log_age_min": 3571.2,
+   "last_log_age_min": 3597.2,
    "health": "done",
    "health_reason": "reached 5000 steps",
    "errors": [],
@@ -19624,20 +19624,6 @@
    "kvd_s0": 76.098
   },
   {
-   "tag": "a14b_smoke",
-   "seeds": 1,
-   "updated": "2026-11-26T01:10:16+00:00",
-   "epe_capped": 80.8568,
-   "pck25": 0.1361,
-   "contact_f1_active": 1.0,
-   "idle_vlm_fgr": null,
-   "jitter_ratio": 1.0492,
-   "task_bacc": null,
-   "handedness_mismatch_rate": 0.0,
-   "epe_capped_frameweighted": 80.8568,
-   "epe_position_only": 80.8568
-  },
-  {
    "tag": "base_a14b",
    "seeds": 3,
    "updated": "2026-11-26T06:07:11+00:00",
@@ -20201,7 +20187,7 @@
    "deadline": "2026-11-13",
    "deadline_note": "First-results target was Nov 13; it slipped because training only started on Nov 13. Final Phase 1 numbers expected around Nov 14 evening."
   },
-  "updated_by_lead": "2026-11-27T15:00:00-05:00",
+  "updated_by_lead": "2026-11-30T12:00:00-05:00",
   "stages": [
    {
     "name": "Interface spec",
@@ -20241,7 +20227,7 @@
    {
     "name": "Scale-up: Wan2.2 I2V-A14B",
     "status": "in progress",
-    "detail": "Plain A14B on HOT3D: video quality at our 1.3B adapters' level without fine-tuning, no hand control (99.7 px). Hand adapter v4 (K=4, high-noise expert, 5k steps) trained and scored on SharpaDex/HRDexDB. Same-size control A14B + LoRA without hands (v4_a14b_high_lora32_nohand) submitted 2026-11-27."
+    "detail": "Plain A14B: video quality at our 1.3B adapters' level, no hand control (HOT3D 99.7 px). Hand adapter v4 (5k) vs same-model control A14B + LoRA without hands: adapter better in the hand region on SharpaDex (+1.95 dB, 126/130), HRDexDB human (+3.6 dB, 34/35) and the unseen Inspire robot hand (+3.2 dB, 46/48). HOT3D hand error of both runs pending (checkpoints not yet on the Cornell cluster)."
    },
    {
     "name": "Phase 1 report",
@@ -20261,9 +20247,19 @@
     "since": "2026-11-13"
    },
    {
-    "title": "Copy the A14B adapter checkpoints to unicorn",
-    "detail": "v4_a14b_high_K4 milestones 1250 / 2500 / 3750 / 5000 (3.1 GB each, eval copies) are on CoreWeave. The HOT3D eval starts automatically when they arrive; 5000 first.",
+    "title": "Copy the A14B step-5000 checkpoints to the Cornell cluster",
+    "detail": "v4_a14b_high_K4 (3.1 GB) and v4_a14b_high_lora32_nohand (370 MB) eval copies, for the HOT3D hand-error eval; it starts automatically when they arrive.",
     "since": "2026-11-26"
+   },
+   {
+    "title": "Approve or skip the A14B adapter extension to 10k steps",
+    "detail": "HRDexDB human hands still improve 3,750 -> 5,000 (+0.65 dB on held-out objects); SharpaDex hands are flat. Approval is typed in the CoreWeave session.",
+    "since": "2026-11-27"
+   },
+   {
+    "title": "Next A14B run: camera input",
+    "detail": "The 1.3B camera + LoRA model is still best on HRDexDB human hands (19.5 vs 17.4 dB); no A14B run has camera input yet.",
+    "since": "2026-11-30"
    }
   ],
   "blockers": [],
@@ -20295,10 +20291,10 @@
    }
   ],
   "next_actions": [
-   "HOT3D eval of the A14B adapter milestones (hand error, one-hand test, artifact score) paired against plain A14B.",
-   "Decide the next A14B run: add the camera input (it drove the 1.3B HRDexDB gains), and/or an adapter on the low-noise expert.",
-   "A14B adapter does not yet separate left from right hand (L/R swap probe ~0): check it in the one-hand test.",
-   "Phase 1 report: hand input works (32.7 vs 94.1 px without it); camera + LoRA best on 1.3B; A14B gives better base video quality."
+   "HOT3D eval of the A14B adapter and the A14B + LoRA control (hand error, one-hand test, artifact score), paired against plain A14B.",
+   "Decide: extend the A14B adapter to 10k steps, and/or an A14B run with camera input (+ LoRA).",
+   "A14B adapter does not separate left from right hand (L/R swap probe ~0): check it in the one-hand test.",
+   "Phase 1 report: hand input works on 1.3B and A14B; on A14B it beats fine-tuning without hands on every test set."
   ],
   "decisions": [
    {
