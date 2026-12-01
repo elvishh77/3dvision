@@ -49,7 +49,7 @@
   }).catch(() => {});
 
   // ---- browse all 32 clips (one or more comparison sets) ----
-  const SETS = [{ key: "demo_all", name: "Hand input vs none" }, { key: "demo_v3_cam", name: "Camera input: view follows the head?" },
+  const SETS = [{ key: "demo_a14b", name: "Wan2.2 A14B: plain / no hands / hand adapter" }, { key: "demo_all", name: "Hand input vs none" }, { key: "demo_v3_cam", name: "Camera input: view follows the head?" },
     { key: "demo_v3_hands", name: "v1 vs camera + LoRA" }, { key: "onehand_v1", name: "One-hand test · v1" },
     { key: "onehand_camlora", name: "One-hand test · camera + LoRA" }, { key: "demo_v2", name: "v1 vs v2 (EMA + cosine)" }];
   const fa = (v) => (v == null ? "–" : v.toFixed(2));

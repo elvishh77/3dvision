@@ -147,19 +147,31 @@
   <section id="scale">
     <div class="wrap">
       <div class="sec-head"><span class="ico" data-i="flag"></span><div><h2>Scaling up: Wan2.2 I2V-A14B</h2><div class="sub">Is the hand input still needed with a 14B video model?</div></div></div>
-      <div class="prose muted"><p>We moved the adapter from Wan2.1 1.3B to Wan2.2 I2V-A14B (two 14B experts). Without any fine-tuning, the plain A14B's
-        video quality already matches our fine-tuned 1.3B models (FVD 582 vs 903 for the 1.3B base), but it does not follow the hands (HOT3D hand error 99.7 px, the same as the 1.3B base). To separate the effect of
-        the hand input from fine-tuning on our data, we trained the same A14B for the same 5,000 steps on the same data twice: once with the hand adapter, once
-        with LoRA and no hand input.</p></div>
+      <div class="prose muted"><p>We moved the adapter from Wan2.1 1.3B to Wan2.2 I2V-A14B (two 14B experts) and trained the same A14B for the same 5,000 steps on
+        the same data twice: once with the hand adapter, once with LoRA and no hand input. Only the hand path differs.</p></div>
+      <h3 style="margin:18px 0 10px">HOT3D (32 held-out clips × 3 seeds)</h3>
       <div class="table-wrap"><table>
-        <tr><th>Hand-region PSNR (dB), seed 0</th><th>Plain A14B</th><th>A14B + LoRA, no hands</th><th>A14B + hand adapter</th><th>Adapter − LoRA (paired)</th></tr>
+        <tr><th>Model</th><th>Hand error (px) ↓</th><th>PCK@25 ↑</th><th>Task accuracy ↑</th><th>Artifact score ↓</th><th>FVD ↓</th></tr>
+        <tr class="ref"><td>Real video</td><td>15.0</td><td>0.92</td><td>0.83</td><td>−2.20</td><td>472</td></tr>
+        <tr><td>Plain Wan2.2 A14B</td><td>99.7</td><td>0.08</td><td>0.72</td><td>−1.49</td><td>582</td></tr>
+        <tr><td>A14B fine-tuned, no hands (LoRA)</td><td>87.2</td><td>0.12</td><td>0.83</td><td>−1.63</td><td>514</td></tr>
+        <tr><td>A14B + hand adapter</td><td>45.1</td><td>0.49</td><td>0.81</td><td>−1.60</td><td class="best"><span>486</span></td></tr>
+        <tr><td>1.3B + hand adapter (v1, 10k)</td><td>32.7</td><td>0.76</td><td>0.84</td><td>−1.46</td><td>556</td></tr>
+        <tr><td>1.3B + camera + LoRA + hand adapter</td><td class="best"><span>28.8</span></td><td class="best"><span>0.80</span></td><td>0.83</td><td>−1.31</td><td>543</td></tr>
+      </table></div>
+      <div class="cap">Paired per clip (mean over 3 seeds), 95% CI: the A14B hand adapter beats the same A14B fine-tuned without hands by
+        −41.9 px [−47.8, −36.3] on all 32 clips. It makes the most realistic videos of any model (FVD 486, real 472; KVD 8.8, real 8.2), but follows
+        the hands less closely than the 1.3B adapters (+10 to +15 px). The A14B adapter only steers the high-noise expert (about the first quarter of
+        the 40 sampling steps); the low-noise expert runs without it, which is the likely reason.</div>
+      <h3 style="margin:22px 0 10px">SharpaDex robot, held-out episodes (130 clips, seed 0)</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Hand-region PSNR (dB) ↑</th><th>Plain A14B</th><th>A14B + LoRA, no hands</th><th>A14B + hand adapter</th><th>Adapter − LoRA (paired)</th></tr>
         <tr><td>SharpaDex robot, held-out episodes (130)</td><td>7.8</td><td>11.2</td><td class="best"><span>13.1</span></td><td>+1.95 [1.81, 2.09] · 126/130</td></tr>
         <tr><td>HRDexDB human hands (35)</td><td>11.7</td><td>13.8</td><td class="best"><span>17.4</span></td><td>+3.63 [3.12, 4.13] · 34/35</td></tr>
         <tr><td>HRDexDB Inspire robot hand, never seen (48)</td><td>9.9</td><td>10.1</td><td class="best"><span>13.3</span></td><td>+3.22 [2.64, 3.79] · 46/48</td></tr>
       </table></div>
-      <div class="cap">Same model, data and steps; only the hand path differs. LoRA (rank 32, 153 M trainable parameters) is not capacity-matched with the
-        adapter (1,542 M). On the robot hand no model ever saw, fine-tuning without hands gives nothing in the hand region; the hand input gives all of the gain.
-        Details: <a href="sharpadex.html">SharpaDex eval</a>. HOT3D hand-error evaluation of the A14B adapter is pending.</div>
+      <div class="cap">LoRA (rank 32, 153 M trainable parameters) is not capacity-matched with the adapter (1,542 M). Details and videos:
+        <a href="sharpadex.html">SharpaDex eval</a>, <a href="demo.html#all">HOT3D side-by-side clips</a>.</div>
     </div>
   </section>
 
@@ -228,8 +240,9 @@
   });
 
   const M = [["epe_capped", "Hand error (px) ↓", 1], ["pck25", "PCK@25 ↑", 3], ["contact_f1_active", "Contact F1 ↑", 3], ["task_bacc", "Task accuracy ↑", 3]];
-  const LABEL = { gt: "Real video (upper bound)", base: "Base model (Wan2.1 1.3B), no hand control", base_a14b: "Plain Wan2.2 A14B, no hand control" };
-  const PRETTY = (t) => { const m = /^(.*?)_+adapter_step_0*(\d+)$/.exec(t || ""); return m ? `${m[1]} · ${Number(m[2]) / 1000}k steps` : t; };
+  const LABEL = { gt: "Real video (upper bound)", base: "Base model (Wan2.1 1.3B), no hand control", base_a14b: "Plain Wan2.2 A14B, no hand control",
+    v4_a14b_high_lora32_nohand__adapter_step_0005000: "Wan2.2 A14B fine-tuned without hands (LoRA control, 5k)" };
+  const PRETTY = (t) => { if (t === "v4_a14b_high_K4__adapter_step_0005000") return "Wan2.2 A14B + hand adapter · 5k steps"; const m = /^(.*?)_+adapter_step_0*(\d+)$/.exec(t || ""); return m ? `${m[1]} · ${Number(m[2]) / 1000}k steps` : t; };
   fetch("status.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((s) => {
     const rows = s.evals.map((e) => `<tr class="${e.tag in LABEL ? "ref" : ""}"><td>${esc(LABEL[e.tag] || "Ours · " + PRETTY(e.tag))}</td>${M.map(([k, , d]) => `<td>${e[k] != null ? Number(e[k]).toFixed(d) : "–"}</td>`).join("")}</tr>`);
     if (!s.evals.some((e) => !(e.tag in LABEL))) rows.push(`<tr><td>Ours</td><td colspan="${M.length}" style="text-align:center"><span class="badge warn">training in progress</span></td></tr>`);

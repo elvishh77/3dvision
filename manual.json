@@ -7,7 +7,7 @@
   "deadline": "2026-11-13",
   "deadline_note": "First-results target was Nov 13; it slipped because training only started on Nov 13. Final Phase 1 numbers expected around Nov 14 evening."
  },
- "updated_by_lead": "2026-11-30T12:00:00-05:00",
+ "updated_by_lead": "2026-12-01T03:00:00-05:00",
  "stages": [
   {
    "name": "Interface spec",
@@ -47,7 +47,7 @@
   {
    "name": "Scale-up: Wan2.2 I2V-A14B",
    "status": "in progress",
-   "detail": "Plain A14B: video quality at our 1.3B adapters' level, no hand control (HOT3D 99.7 px). Hand adapter v4 (5k) vs same-model control A14B + LoRA without hands: adapter better in the hand region on SharpaDex (+1.95 dB, 126/130), HRDexDB human (+3.6 dB, 34/35) and the unseen Inspire robot hand (+3.2 dB, 46/48). HOT3D hand error of both runs pending (checkpoints not yet on the Cornell cluster)."
+   "detail": "HOT3D (32 clips x 3 seeds): A14B hand adapter 45.1 px vs 87.2 for the same A14B fine-tuned without hands and 99.7 plain (adapter better on 32/32 clips); best video realism of any model (FVD 486, real 472) but behind the 1.3B adapters on hand error (28.8-32.7 px). SharpaDex: adapter beats no-hands fine-tuning by +1.95 dB in the hand region (126/130)."
   },
   {
    "name": "Phase 1 report",
@@ -67,18 +67,13 @@
    "since": "2026-11-13"
   },
   {
-   "title": "Copy the A14B step-5000 checkpoints to the Cornell cluster",
-   "detail": "v4_a14b_high_K4 (3.1 GB) and v4_a14b_high_lora32_nohand (370 MB) eval copies, for the HOT3D hand-error eval; it starts automatically when they arrive.",
-   "since": "2026-11-26"
-  },
-  {
    "title": "Approve or skip the A14B adapter extension to 10k steps",
    "detail": "HRDexDB human hands still improve 3,750 -> 5,000 (+0.65 dB on held-out objects); SharpaDex hands are flat. Approval is typed in the CoreWeave session.",
    "since": "2026-11-27"
   },
   {
-   "title": "Next A14B run: camera input",
-   "detail": "The 1.3B camera + LoRA model is still best on HRDexDB human hands (19.5 vs 17.4 dB); no A14B run has camera input yet.",
+   "title": "Next A14B run: hand adapter on the low-noise expert, and/or camera input",
+   "detail": "The A14B adapter only steers the high-noise expert (about the first quarter of sampling) and is 10-15 px behind the 1.3B adapters on HOT3D; an adapter on the low-noise expert is the direct fix. The 1.3B camera model is also still best on human hands.",
    "since": "2026-11-30"
   }
  ],
@@ -111,10 +106,10 @@
   }
  ],
  "next_actions": [
-  "HOT3D eval of the A14B adapter and the A14B + LoRA control (hand error, one-hand test, artifact score), paired against plain A14B.",
-  "Decide: extend the A14B adapter to 10k steps, and/or an A14B run with camera input (+ LoRA).",
-  "A14B adapter does not separate left from right hand (L/R swap probe ~0): check it in the one-hand test.",
-  "Phase 1 report: hand input works on 1.3B and A14B; on A14B it beats fine-tuning without hands on every test set."
+  "SharpaDex at HOT3D's level of evidence: seeds 1-2 and video-quality scores for plain / no-hands / adapter (CoreWeave).",
+  "Decide the next A14B run: low-noise-expert adapter (closes the HOT3D hand-error gap?), camera input, or the 10k extension.",
+  "A14B adapter does not separate left from right hand (L/R swap probe ~0): run the one-hand test on it.",
+  "Phase 1 report: hand input works on 1.3B and A14B; on A14B it beats fine-tuning without hands on HOT3D (32/32) and SharpaDex (126/130)."
  ],
  "decisions": [
   {

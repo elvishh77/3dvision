@@ -1,0 +1,631 @@
+{
+ "title": "Wan2.2 A14B: plain vs fine-tuned without hands vs hand adapter",
+ "panels": [
+  {
+   "label": "Real clip",
+   "tag": "gt"
+  },
+  {
+   "label": "Plain A14B",
+   "tag": "base_a14b"
+  },
+  {
+   "label": "A14B + LoRA (no hands)",
+   "tag": "v4_a14b_high_lora32_nohand__adapter_step_0005000_eval_bf16"
+  },
+  {
+   "label": "A14B + hand adapter",
+   "tag": "v4_a14b_high_K4__adapter_step_0005000_eval_bf16"
+  }
+ ],
+ "items": [
+  {
+   "id": "003214_w59",
+   "active": "right",
+   "prompt": "the red spatula ends up moved to the left and farther and turned.",
+   "epe": [
+    11.6,
+    80.9,
+    93.9,
+    30.3
+   ],
+   "rot": 43,
+   "rot_max": 13,
+   "art": [
+    null,
+    -0.54,
+    -1.98,
+    -1.94
+   ]
+  },
+  {
+   "id": "003219_w59",
+   "active": "both",
+   "prompt": "the wooden spoon ends up moved farther and turned, and the bowl ends up lifted in the left hand.",
+   "epe": [
+    8.5,
+    84.1,
+    82.9,
+    35.1
+   ],
+   "rot": 75,
+   "rot_max": 39,
+   "art": [
+    null,
+    -1.85,
+    -1.53,
+    -2.13
+   ]
+  },
+  {
+   "id": "003230_w0",
+   "active": "both",
+   "prompt": "the ranch bottle ends up lifted in both hands and turned.",
+   "epe": [
+    12.6,
+    107.3,
+    65.9,
+    37.6
+   ],
+   "rot": 103,
+   "rot_max": 44,
+   "art": [
+    null,
+    0.21,
+    -1.69,
+    -1.35
+   ]
+  },
+  {
+   "id": "003233_w59",
+   "active": "left",
+   "prompt": "the vase ends up moved closer and turned.",
+   "epe": [
+    25.1,
+    113.7,
+    79.9,
+    62.4
+   ],
+   "rot": 37,
+   "rot_max": 14,
+   "art": [
+    null,
+    -1.55,
+    -1.11,
+    -1.57
+   ]
+  },
+  {
+   "id": "003234_w0",
+   "active": "both",
+   "prompt": "the vase ends up lifted in both hands and turned.",
+   "epe": [
+    26.1,
+    107.5,
+    81.5,
+    68.0
+   ],
+   "rot": 44,
+   "rot_max": 14,
+   "art": [
+    null,
+    -1.59,
+    -1.24,
+    -0.91
+   ]
+  },
+  {
+   "id": "003241_w59",
+   "active": "both",
+   "prompt": "the bamboo plate stays held in the left hand.",
+   "epe": [
+    67.3,
+    81.9,
+    89.2,
+    73.9
+   ],
+   "rot": 9,
+   "rot_max": 3,
+   "art": [
+    null,
+    -1.98,
+    -1.89,
+    -1.78
+   ]
+  },
+  {
+   "id": "003244_w59",
+   "active": "right",
+   "prompt": "the DVD remote ends up moved to the left.",
+   "epe": [
+    7.5,
+    38.0,
+    66.9,
+    18.1
+   ],
+   "rot": 42,
+   "rot_max": 30,
+   "art": [
+    null,
+    -1.78,
+    -2.25,
+    -0.73
+   ]
+  },
+  {
+   "id": "003245_w0",
+   "active": "left",
+   "prompt": "the DVD remote ends up set down to the left and farther and turned.",
+   "epe": [
+    27.4,
+    104.7,
+    87.7,
+    68.2
+   ],
+   "rot": 53,
+   "rot_max": 19,
+   "art": [
+    null,
+    -1.46,
+    -1.81,
+    -1.29
+   ]
+  },
+  {
+   "id": "003247_w0",
+   "active": "none",
+   "prompt": "the hands move without touching anything.",
+   "epe": [
+    4.9,
+    98.7,
+    28.6,
+    5.9
+   ],
+   "rot": 14,
+   "rot_max": 10,
+   "art": [
+    null,
+    -2.17,
+    -1.99,
+    -1.8
+   ]
+  },
+  {
+   "id": "003252_w0",
+   "active": "both",
+   "prompt": "the patterned mug ends up moved to the left and farther and turned.",
+   "epe": [
+    8.0,
+    97.0,
+    71.5,
+    52.1
+   ],
+   "rot": 107,
+   "rot_max": 64,
+   "art": [
+    null,
+    -2.03,
+    -2.06,
+    0.03
+   ]
+  },
+  {
+   "id": "003253_w0",
+   "active": "right",
+   "prompt": "the patterned mug ends up moved to the left and farther.",
+   "epe": [
+    17.6,
+    108.5,
+    65.2,
+    61.6
+   ],
+   "rot": 97,
+   "rot_max": 48,
+   "art": [
+    null,
+    -2.0,
+    -1.88,
+    -1.52
+   ]
+  },
+  {
+   "id": "003259_w0",
+   "active": "both",
+   "prompt": "the wooden spoon ends up lifted in both hands and turned, and the cellphone ends up set down.",
+   "epe": [
+    7.9,
+    98.1,
+    63.0,
+    24.5
+   ],
+   "rot": 56,
+   "rot_max": 44,
+   "art": [
+    null,
+    -2.51,
+    -2.26,
+    -2.23
+   ]
+  },
+  {
+   "id": "003266_w0",
+   "active": "left",
+   "prompt": "the tomato sauce can ends up lifted in the left hand and turned.",
+   "epe": [
+    12.0,
+    104.4,
+    116.7,
+    30.9
+   ],
+   "rot": 63,
+   "rot_max": 20,
+   "art": [
+    null,
+    -2.19,
+    -1.71,
+    -1.32
+   ]
+  },
+  {
+   "id": "003268_w0",
+   "active": "both",
+   "prompt": "the mouse ends up set down to the left and farther and turned.",
+   "epe": [
+    7.1,
+    92.2,
+    60.4,
+    22.0
+   ],
+   "rot": 34,
+   "rot_max": 13,
+   "art": [
+    null,
+    -2.23,
+    -2.44,
+    -2.41
+   ]
+  },
+  {
+   "id": "003277_w59",
+   "active": "right",
+   "prompt": "the parmesan can ends up set down to the right and farther and turned, and the orange juice carton ends up lifted in the right hand and turned.",
+   "epe": [
+    8.5,
+    107.9,
+    73.6,
+    27.8
+   ],
+   "rot": 59,
+   "rot_max": 17,
+   "art": [
+    null,
+    -1.22,
+    0.15,
+    -2.19
+   ]
+  },
+  {
+   "id": "003279_w59",
+   "active": "left",
+   "prompt": "the potato masher ends up lifted in the left hand.",
+   "epe": [
+    8.5,
+    76.9,
+    42.2,
+    16.8
+   ],
+   "rot": 27,
+   "rot_max": 4,
+   "art": [
+    null,
+    -1.3,
+    -1.72,
+    -0.81
+   ]
+  },
+  {
+   "id": "003280_w59",
+   "active": "both",
+   "prompt": "the ranch bottle ends up moved to the left and closer and turned.",
+   "epe": [
+    13.7,
+    110.8,
+    97.2,
+    27.0
+   ],
+   "rot": 57,
+   "rot_max": 43,
+   "art": [
+    null,
+    -1.83,
+    -1.78,
+    -2.04
+   ]
+  },
+  {
+   "id": "003288_w59",
+   "active": "both",
+   "prompt": "the red spatula ends up turned in the right hand.",
+   "epe": [
+    6.1,
+    64.7,
+    47.5,
+    6.6
+   ],
+   "rot": 13,
+   "rot_max": 7,
+   "art": [
+    null,
+    -2.38,
+    -2.0,
+    -1.9
+   ]
+  },
+  {
+   "id": "003300_w59",
+   "active": "both",
+   "prompt": "the flask ends up set down to the left and farther and turned.",
+   "epe": [
+    15.5,
+    96.1,
+    120.6,
+    85.5
+   ],
+   "rot": 35,
+   "rot_max": 23,
+   "art": [
+    null,
+    -2.21,
+    -2.28,
+    -2.2
+   ]
+  },
+  {
+   "id": "003302_w0",
+   "active": "both",
+   "prompt": "the patterned mug ends up in the left hand and turned.",
+   "epe": [
+    12.1,
+    95.2,
+    85.6,
+    45.8
+   ],
+   "rot": 115,
+   "rot_max": 73,
+   "art": [
+    null,
+    -2.15,
+    -1.09,
+    -0.08
+   ]
+  },
+  {
+   "id": "003305_w59",
+   "active": "both",
+   "prompt": "the milk carton ends up turned in both hands.",
+   "epe": [
+    11.5,
+    65.8,
+    44.8,
+    46.0
+   ],
+   "rot": 49,
+   "rot_max": 14,
+   "art": [
+    null,
+    -1.38,
+    -2.28,
+    -2.11
+   ]
+  },
+  {
+   "id": "003312_w0",
+   "active": "both",
+   "prompt": "the toy birdhouse ends up lifted in both hands and turned.",
+   "epe": [
+    29.7,
+    95.9,
+    86.0,
+    58.3
+   ],
+   "rot": 63,
+   "rot_max": 32,
+   "art": [
+    null,
+    -2.05,
+    -2.36,
+    -0.49
+   ]
+  },
+  {
+   "id": "003325_w59",
+   "active": "right",
+   "prompt": "the white mug ends up set down to the left and farther and turned.",
+   "epe": [
+    12.3,
+    112.1,
+    109.5,
+    81.5
+   ],
+   "rot": 133,
+   "rot_max": 93,
+   "art": [
+    null,
+    -1.77,
+    -1.84,
+    0.69
+   ]
+  },
+  {
+   "id": "003327_w0",
+   "active": "both",
+   "prompt": "the pair of Aria glasses ends up lifted in both hands and turned.",
+   "epe": [
+    7.4,
+    73.3,
+    41.2,
+    15.8
+   ],
+   "rot": 136,
+   "rot_max": 119,
+   "art": [
+    null,
+    -2.05,
+    -2.55,
+    -2.57
+   ]
+  },
+  {
+   "id": "003329_w0",
+   "active": "left",
+   "prompt": "the 5 lb dumbbell ends up set down to the left and farther and turned.",
+   "epe": [
+    18.4,
+    117.2,
+    113.3,
+    75.0
+   ],
+   "rot": 123,
+   "rot_max": 33,
+   "art": [
+    null,
+    0.04,
+    -1.35,
+    -1.11
+   ]
+  },
+  {
+   "id": "003333_w0",
+   "active": "both",
+   "prompt": "the toy birdhouse ends up lifted in both hands.",
+   "epe": [
+    10.3,
+    82.3,
+    116.0,
+    26.9
+   ],
+   "rot": 34,
+   "rot_max": 21,
+   "art": [
+    null,
+    -2.34,
+    -1.59,
+    -2.2
+   ]
+  },
+  {
+   "id": "003341_w0",
+   "active": "right",
+   "prompt": "the white mug ends up turned in the right hand.",
+   "epe": [
+    7.3,
+    87.2,
+    70.5,
+    19.9
+   ],
+   "rot": 37,
+   "rot_max": 21,
+   "art": [
+    null,
+    -2.05,
+    -1.72,
+    -2.49
+   ]
+  },
+  {
+   "id": "003343_w0",
+   "active": "both",
+   "prompt": "the cellphone ends up moved to the left and farther.",
+   "epe": [
+    12.2,
+    84.0,
+    48.7,
+    23.8
+   ],
+   "rot": 17,
+   "rot_max": 6,
+   "art": [
+    null,
+    -1.62,
+    -1.43,
+    -1.83
+   ]
+  },
+  {
+   "id": "003345_w59",
+   "active": "both",
+   "prompt": "the white mug ends up in the right hand and turned, and the toy puzzle ends up set down farther.",
+   "epe": [
+    10.3,
+    86.6,
+    89.0,
+    42.7
+   ],
+   "rot": 56,
+   "rot_max": 18,
+   "art": [
+    null,
+    -2.04,
+    -1.16,
+    -2.06
+   ]
+  },
+  {
+   "id": "003347_w59",
+   "active": "left",
+   "prompt": "the mouse ends up moved to the left.",
+   "epe": [
+    19.9,
+    126.3,
+    91.2,
+    24.2
+   ],
+   "rot": 16,
+   "rot_max": 5,
+   "art": [
+    null,
+    -0.06,
+    -2.4,
+    -2.51
+   ]
+  },
+  {
+   "id": "003348_w0",
+   "active": "none",
+   "prompt": "the hands move without touching anything.",
+   "epe": [
+    6.3,
+    36.3,
+    17.6,
+    12.0
+   ],
+   "rot": 16,
+   "rot_max": 15,
+   "art": [
+    null,
+    -2.33,
+    -2.55,
+    -2.44
+   ]
+  },
+  {
+   "id": "003363_w0",
+   "active": "both",
+   "prompt": "the black holder ends up set down to the right and farther.",
+   "epe": [
+    10.3,
+    103.3,
+    114.7,
+    47.3
+   ],
+   "rot": 85,
+   "rot_max": 46,
+   "art": [
+    null,
+    -1.71,
+    -2.1,
+    -0.84
+   ]
+  }
+ ]
+}
